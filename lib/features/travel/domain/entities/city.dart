@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'city.freezed.dart';
 
 @freezed
-class City with _$City {
+sealed class City with _$City { // <-- Añadido 'sealed' aquí
   const factory City({
     required String id,
     required String name,

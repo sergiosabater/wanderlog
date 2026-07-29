@@ -1,18 +1,40 @@
-// lib/features/travel/data/datasources/local/daos/trip_dao.dart
 import 'package:drift/drift.dart';
-import '../database.dart' as db;          // para AppDatabase
-import '../tables.dart' as db_tables;      // para las tablas y columnas
+import '../database.dart';
+import '../tables.dart';
 
 part 'trip_dao.g.dart';
 
-@DriftAccessor(tables: [db_tables.Trips])
-class TripDao extends DatabaseAccessor<db.AppDatabase> with _$TripDaoMixin {
+@DriftAccessor(tables: [Trips])
+class TripDao extends DatabaseAccessor<AppDatabase> with _$TripDaoMixin {
   TripDao(super.db);
 
-  // Obtener todos los viajes ordenados por fecha de inicio descendente
-  Future<List<db_tables.Trip>> getAllTripsSorted() {
-    return (select(db_tables.trips)
+  // Future
+  Future<List<TripDTO>> getAllTripsSorted() {
+    return (select(trips)
           ..orderBy([(t) => OrderingTerm.desc(t.startDate)]))
         .get();
   }
+
+  Future<TripDTO?> getTripById(String id) {
+    return (select(trips)..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
+
+  // Streams (recomendado con Riverpod)
+  Stream<List<TripDTO>> watchAllTripsSorted() {
+    return (select(trips)
+          ..orderBy([(t) => OrderingTerm.desc(t.startDate)]))
+        .watch();
+  }
+
+  Stream<TripDTO?> watchTripById(String id) {
+    return (select(trips)..where((t) => t.id.equals(id))).watchSingleOrNull();
+  }
+
+  // Insert / Update / Delete
+  Future<int> insertTrip(TripsCompanion trip) => into(trips).insert(trip);
+
+  Future<bool> updateTrip(TripsCompanion trip) => update(trips).replace(trip);
+
+  Future<int> deleteTrip(String id) =>
+      (delete(trips)..where((t) => t.id.equals(id))).go();
 }

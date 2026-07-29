@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,279 +9,281 @@ part of 'place.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-  'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models',
-);
-
 /// @nodoc
 mixin _$Place {
-  String get id => throw _privateConstructorUsedError;
-  String get name => throw _privateConstructorUsedError;
-  String get cityId => throw _privateConstructorUsedError;
-  String? get notes => throw _privateConstructorUsedError;
-  DateTime? get visitedDate => throw _privateConstructorUsedError;
-  double? get rating => throw _privateConstructorUsedError;
-  String? get photoPath => throw _privateConstructorUsedError;
 
-  /// Create a copy of Place
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  $PlaceCopyWith<Place> get copyWith => throw _privateConstructorUsedError;
+ String get id; String get name; String get cityId; String? get notes; DateTime? get visitedDate; double? get rating; String? get photoPath;
+/// Create a copy of Place
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PlaceCopyWith<Place> get copyWith => _$PlaceCopyWithImpl<Place>(this as Place, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Place&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.visitedDate, visitedDate) || other.visitedDate == visitedDate)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.photoPath, photoPath) || other.photoPath == photoPath));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,id,name,cityId,notes,visitedDate,rating,photoPath);
+
+@override
+String toString() {
+  return 'Place(id: $id, name: $name, cityId: $cityId, notes: $notes, visitedDate: $visitedDate, rating: $rating, photoPath: $photoPath)';
+}
+
+
 }
 
 /// @nodoc
-abstract class $PlaceCopyWith<$Res> {
-  factory $PlaceCopyWith(Place value, $Res Function(Place) then) =
-      _$PlaceCopyWithImpl<$Res, Place>;
-  @useResult
-  $Res call({
-    String id,
-    String name,
-    String cityId,
-    String? notes,
-    DateTime? visitedDate,
-    double? rating,
-    String? photoPath,
-  });
-}
+abstract mixin class $PlaceCopyWith<$Res>  {
+  factory $PlaceCopyWith(Place value, $Res Function(Place) _then) = _$PlaceCopyWithImpl;
+@useResult
+$Res call({
+ String id, String name, String cityId, String? notes, DateTime? visitedDate, double? rating, String? photoPath
+});
 
+
+
+
+}
 /// @nodoc
-class _$PlaceCopyWithImpl<$Res, $Val extends Place>
+class _$PlaceCopyWithImpl<$Res>
     implements $PlaceCopyWith<$Res> {
-  _$PlaceCopyWithImpl(this._value, this._then);
+  _$PlaceCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Place _self;
+  final $Res Function(Place) _then;
 
-  /// Create a copy of Place
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? cityId = null,
-    Object? notes = freezed,
-    Object? visitedDate = freezed,
-    Object? rating = freezed,
-    Object? photoPath = freezed,
-  }) {
-    return _then(
-      _value.copyWith(
-            id: null == id
-                ? _value.id
-                : id // ignore: cast_nullable_to_non_nullable
-                      as String,
-            name: null == name
-                ? _value.name
-                : name // ignore: cast_nullable_to_non_nullable
-                      as String,
-            cityId: null == cityId
-                ? _value.cityId
-                : cityId // ignore: cast_nullable_to_non_nullable
-                      as String,
-            notes: freezed == notes
-                ? _value.notes
-                : notes // ignore: cast_nullable_to_non_nullable
-                      as String?,
-            visitedDate: freezed == visitedDate
-                ? _value.visitedDate
-                : visitedDate // ignore: cast_nullable_to_non_nullable
-                      as DateTime?,
-            rating: freezed == rating
-                ? _value.rating
-                : rating // ignore: cast_nullable_to_non_nullable
-                      as double?,
-            photoPath: freezed == photoPath
-                ? _value.photoPath
-                : photoPath // ignore: cast_nullable_to_non_nullable
-                      as String?,
-          )
-          as $Val,
-    );
-  }
+/// Create a copy of Place
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? cityId = null,Object? notes = freezed,Object? visitedDate = freezed,Object? rating = freezed,Object? photoPath = freezed,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,visitedDate: freezed == visitedDate ? _self.visitedDate : visitedDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double?,photoPath: freezed == photoPath ? _self.photoPath : photoPath // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Place].
+extension PlacePatterns on Place {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Place value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Place() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Place value)  $default,){
+final _that = this;
+switch (_that) {
+case _Place():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Place value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Place() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String name,  String cityId,  String? notes,  DateTime? visitedDate,  double? rating,  String? photoPath)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Place() when $default != null:
+return $default(_that.id,_that.name,_that.cityId,_that.notes,_that.visitedDate,_that.rating,_that.photoPath);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String name,  String cityId,  String? notes,  DateTime? visitedDate,  double? rating,  String? photoPath)  $default,) {final _that = this;
+switch (_that) {
+case _Place():
+return $default(_that.id,_that.name,_that.cityId,_that.notes,_that.visitedDate,_that.rating,_that.photoPath);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String name,  String cityId,  String? notes,  DateTime? visitedDate,  double? rating,  String? photoPath)?  $default,) {final _that = this;
+switch (_that) {
+case _Place() when $default != null:
+return $default(_that.id,_that.name,_that.cityId,_that.notes,_that.visitedDate,_that.rating,_that.photoPath);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$PlaceImplCopyWith<$Res> implements $PlaceCopyWith<$Res> {
-  factory _$$PlaceImplCopyWith(
-    _$PlaceImpl value,
-    $Res Function(_$PlaceImpl) then,
-  ) = __$$PlaceImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call({
-    String id,
-    String name,
-    String cityId,
-    String? notes,
-    DateTime? visitedDate,
-    double? rating,
-    String? photoPath,
-  });
+
+
+class _Place implements Place {
+  const _Place({required this.id, required this.name, required this.cityId, this.notes, this.visitedDate, this.rating, this.photoPath});
+  
+
+@override final  String id;
+@override final  String name;
+@override final  String cityId;
+@override final  String? notes;
+@override final  DateTime? visitedDate;
+@override final  double? rating;
+@override final  String? photoPath;
+
+/// Create a copy of Place
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PlaceCopyWith<_Place> get copyWith => __$PlaceCopyWithImpl<_Place>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Place&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.notes, notes) || other.notes == notes)&&(identical(other.visitedDate, visitedDate) || other.visitedDate == visitedDate)&&(identical(other.rating, rating) || other.rating == rating)&&(identical(other.photoPath, photoPath) || other.photoPath == photoPath));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,id,name,cityId,notes,visitedDate,rating,photoPath);
+
+@override
+String toString() {
+  return 'Place(id: $id, name: $name, cityId: $cityId, notes: $notes, visitedDate: $visitedDate, rating: $rating, photoPath: $photoPath)';
+}
+
+
 }
 
 /// @nodoc
-class __$$PlaceImplCopyWithImpl<$Res>
-    extends _$PlaceCopyWithImpl<$Res, _$PlaceImpl>
-    implements _$$PlaceImplCopyWith<$Res> {
-  __$$PlaceImplCopyWithImpl(
-    _$PlaceImpl _value,
-    $Res Function(_$PlaceImpl) _then,
-  ) : super(_value, _then);
+abstract mixin class _$PlaceCopyWith<$Res> implements $PlaceCopyWith<$Res> {
+  factory _$PlaceCopyWith(_Place value, $Res Function(_Place) _then) = __$PlaceCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String name, String cityId, String? notes, DateTime? visitedDate, double? rating, String? photoPath
+});
 
-  /// Create a copy of Place
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? name = null,
-    Object? cityId = null,
-    Object? notes = freezed,
-    Object? visitedDate = freezed,
-    Object? rating = freezed,
-    Object? photoPath = freezed,
-  }) {
-    return _then(
-      _$PlaceImpl(
-        id: null == id
-            ? _value.id
-            : id // ignore: cast_nullable_to_non_nullable
-                  as String,
-        name: null == name
-            ? _value.name
-            : name // ignore: cast_nullable_to_non_nullable
-                  as String,
-        cityId: null == cityId
-            ? _value.cityId
-            : cityId // ignore: cast_nullable_to_non_nullable
-                  as String,
-        notes: freezed == notes
-            ? _value.notes
-            : notes // ignore: cast_nullable_to_non_nullable
-                  as String?,
-        visitedDate: freezed == visitedDate
-            ? _value.visitedDate
-            : visitedDate // ignore: cast_nullable_to_non_nullable
-                  as DateTime?,
-        rating: freezed == rating
-            ? _value.rating
-            : rating // ignore: cast_nullable_to_non_nullable
-                  as double?,
-        photoPath: freezed == photoPath
-            ? _value.photoPath
-            : photoPath // ignore: cast_nullable_to_non_nullable
-                  as String?,
-      ),
-    );
-  }
+
+
+
 }
-
 /// @nodoc
+class __$PlaceCopyWithImpl<$Res>
+    implements _$PlaceCopyWith<$Res> {
+  __$PlaceCopyWithImpl(this._self, this._then);
 
-class _$PlaceImpl implements _Place {
-  const _$PlaceImpl({
-    required this.id,
-    required this.name,
-    required this.cityId,
-    this.notes,
-    this.visitedDate,
-    this.rating,
-    this.photoPath,
-  });
+  final _Place _self;
+  final $Res Function(_Place) _then;
 
-  @override
-  final String id;
-  @override
-  final String name;
-  @override
-  final String cityId;
-  @override
-  final String? notes;
-  @override
-  final DateTime? visitedDate;
-  @override
-  final double? rating;
-  @override
-  final String? photoPath;
-
-  @override
-  String toString() {
-    return 'Place(id: $id, name: $name, cityId: $cityId, notes: $notes, visitedDate: $visitedDate, rating: $rating, photoPath: $photoPath)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$PlaceImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.name, name) || other.name == name) &&
-            (identical(other.cityId, cityId) || other.cityId == cityId) &&
-            (identical(other.notes, notes) || other.notes == notes) &&
-            (identical(other.visitedDate, visitedDate) ||
-                other.visitedDate == visitedDate) &&
-            (identical(other.rating, rating) || other.rating == rating) &&
-            (identical(other.photoPath, photoPath) ||
-                other.photoPath == photoPath));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    runtimeType,
-    id,
-    name,
-    cityId,
-    notes,
-    visitedDate,
-    rating,
-    photoPath,
-  );
-
-  /// Create a copy of Place
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$PlaceImplCopyWith<_$PlaceImpl> get copyWith =>
-      __$$PlaceImplCopyWithImpl<_$PlaceImpl>(this, _$identity);
+/// Create a copy of Place
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? cityId = null,Object? notes = freezed,Object? visitedDate = freezed,Object? rating = freezed,Object? photoPath = freezed,}) {
+  return _then(_Place(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,notes: freezed == notes ? _self.notes : notes // ignore: cast_nullable_to_non_nullable
+as String?,visitedDate: freezed == visitedDate ? _self.visitedDate : visitedDate // ignore: cast_nullable_to_non_nullable
+as DateTime?,rating: freezed == rating ? _self.rating : rating // ignore: cast_nullable_to_non_nullable
+as double?,photoPath: freezed == photoPath ? _self.photoPath : photoPath // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
 }
 
-abstract class _Place implements Place {
-  const factory _Place({
-    required final String id,
-    required final String name,
-    required final String cityId,
-    final String? notes,
-    final DateTime? visitedDate,
-    final double? rating,
-    final String? photoPath,
-  }) = _$PlaceImpl;
 
-  @override
-  String get id;
-  @override
-  String get name;
-  @override
-  String get cityId;
-  @override
-  String? get notes;
-  @override
-  DateTime? get visitedDate;
-  @override
-  double? get rating;
-  @override
-  String? get photoPath;
-
-  /// Create a copy of Place
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  _$$PlaceImplCopyWith<_$PlaceImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+// dart format on

@@ -1,7 +1,5 @@
 import 'package:drift/drift.dart';
 
-part 'tables.g.dart';
-
 @DataClassName('TripDTO')
 class Trips extends Table {
   TextColumn get id => text()();
@@ -10,6 +8,8 @@ class Trips extends Table {
   DateTimeColumn get endDate => dateTime().nullable()();
   TextColumn get notes => text().nullable()();
   TextColumn get coverImagePath => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -20,6 +20,8 @@ class Countries extends Table {
   TextColumn get id => text()();
   TextColumn get name => text()();
   TextColumn get tripId => text().references(Trips, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -30,6 +32,8 @@ class Cities extends Table {
   TextColumn get id => text()();
   TextColumn get name => text()();
   TextColumn get countryId => text().references(Countries, #id, onDelete: KeyAction.cascade)();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   Set<Column> get primaryKey => {id};
@@ -44,6 +48,8 @@ class Places extends Table {
   DateTimeColumn get visitedDate => dateTime().nullable()();
   RealColumn get rating => real().nullable()();
   TextColumn get photoPath => text().nullable()();
+  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
+  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
 
   @override
   Set<Column> get primaryKey => {id};

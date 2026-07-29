@@ -68,6 +68,30 @@ class $TripsTable extends Trips with TableInfo<$TripsTable, TripDTO> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -76,6 +100,8 @@ class $TripsTable extends Trips with TableInfo<$TripsTable, TripDTO> {
     endDate,
     notes,
     coverImagePath,
+    createdAt,
+    updatedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -131,6 +157,18 @@ class $TripsTable extends Trips with TableInfo<$TripsTable, TripDTO> {
         ),
       );
     }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -164,6 +202,14 @@ class $TripsTable extends Trips with TableInfo<$TripsTable, TripDTO> {
         DriftSqlType.string,
         data['${effectivePrefix}cover_image_path'],
       ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
     );
   }
 
@@ -180,6 +226,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
   final DateTime? endDate;
   final String? notes;
   final String? coverImagePath;
+  final DateTime createdAt;
+  final DateTime updatedAt;
   const TripDTO({
     required this.id,
     required this.name,
@@ -187,6 +235,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
     this.endDate,
     this.notes,
     this.coverImagePath,
+    required this.createdAt,
+    required this.updatedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -203,6 +253,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
     if (!nullToAbsent || coverImagePath != null) {
       map['cover_image_path'] = Variable<String>(coverImagePath);
     }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
 
@@ -220,6 +272,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
       coverImagePath: coverImagePath == null && nullToAbsent
           ? const Value.absent()
           : Value(coverImagePath),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
     );
   }
 
@@ -235,6 +289,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
       endDate: serializer.fromJson<DateTime?>(json['endDate']),
       notes: serializer.fromJson<String?>(json['notes']),
       coverImagePath: serializer.fromJson<String?>(json['coverImagePath']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
   @override
@@ -247,6 +303,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
       'endDate': serializer.toJson<DateTime?>(endDate),
       'notes': serializer.toJson<String?>(notes),
       'coverImagePath': serializer.toJson<String?>(coverImagePath),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
 
@@ -257,6 +315,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
     Value<DateTime?> endDate = const Value.absent(),
     Value<String?> notes = const Value.absent(),
     Value<String?> coverImagePath = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) => TripDTO(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -266,6 +326,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
     coverImagePath: coverImagePath.present
         ? coverImagePath.value
         : this.coverImagePath,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
   );
   TripDTO copyWithCompanion(TripsCompanion data) {
     return TripDTO(
@@ -277,6 +339,8 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
       coverImagePath: data.coverImagePath.present
           ? data.coverImagePath.value
           : this.coverImagePath,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
 
@@ -288,14 +352,24 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
           ..write('startDate: $startDate, ')
           ..write('endDate: $endDate, ')
           ..write('notes: $notes, ')
-          ..write('coverImagePath: $coverImagePath')
+          ..write('coverImagePath: $coverImagePath, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, startDate, endDate, notes, coverImagePath);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    startDate,
+    endDate,
+    notes,
+    coverImagePath,
+    createdAt,
+    updatedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -305,7 +379,9 @@ class TripDTO extends DataClass implements Insertable<TripDTO> {
           other.startDate == this.startDate &&
           other.endDate == this.endDate &&
           other.notes == this.notes &&
-          other.coverImagePath == this.coverImagePath);
+          other.coverImagePath == this.coverImagePath &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
 }
 
 class TripsCompanion extends UpdateCompanion<TripDTO> {
@@ -315,6 +391,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
   final Value<DateTime?> endDate;
   final Value<String?> notes;
   final Value<String?> coverImagePath;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const TripsCompanion({
     this.id = const Value.absent(),
@@ -323,6 +401,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
     this.endDate = const Value.absent(),
     this.notes = const Value.absent(),
     this.coverImagePath = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TripsCompanion.insert({
@@ -332,6 +412,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
     this.endDate = const Value.absent(),
     this.notes = const Value.absent(),
     this.coverImagePath = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -343,6 +425,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
     Expression<DateTime>? endDate,
     Expression<String>? notes,
     Expression<String>? coverImagePath,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -352,6 +436,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
       if (endDate != null) 'end_date': endDate,
       if (notes != null) 'notes': notes,
       if (coverImagePath != null) 'cover_image_path': coverImagePath,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -363,6 +449,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
     Value<DateTime?>? endDate,
     Value<String?>? notes,
     Value<String?>? coverImagePath,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
     return TripsCompanion(
@@ -372,6 +460,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
       endDate: endDate ?? this.endDate,
       notes: notes ?? this.notes,
       coverImagePath: coverImagePath ?? this.coverImagePath,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -397,6 +487,12 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
     if (coverImagePath.present) {
       map['cover_image_path'] = Variable<String>(coverImagePath.value);
     }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -412,6 +508,8 @@ class TripsCompanion extends UpdateCompanion<TripDTO> {
           ..write('endDate: $endDate, ')
           ..write('notes: $notes, ')
           ..write('coverImagePath: $coverImagePath, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -454,8 +552,38 @@ class $CountriesTable extends Countries
       'REFERENCES trips (id) ON DELETE CASCADE',
     ),
   );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, name, tripId];
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    tripId,
+    createdAt,
+    updatedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -489,6 +617,18 @@ class $CountriesTable extends Countries
     } else if (isInserting) {
       context.missing(_tripIdMeta);
     }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -510,6 +650,14 @@ class $CountriesTable extends Countries
         DriftSqlType.string,
         data['${effectivePrefix}trip_id'],
       )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
     );
   }
 
@@ -523,10 +671,14 @@ class CountryDTO extends DataClass implements Insertable<CountryDTO> {
   final String id;
   final String name;
   final String tripId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
   const CountryDTO({
     required this.id,
     required this.name,
     required this.tripId,
+    required this.createdAt,
+    required this.updatedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -534,6 +686,8 @@ class CountryDTO extends DataClass implements Insertable<CountryDTO> {
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['trip_id'] = Variable<String>(tripId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
 
@@ -542,6 +696,8 @@ class CountryDTO extends DataClass implements Insertable<CountryDTO> {
       id: Value(id),
       name: Value(name),
       tripId: Value(tripId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
     );
   }
 
@@ -554,6 +710,8 @@ class CountryDTO extends DataClass implements Insertable<CountryDTO> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       tripId: serializer.fromJson<String>(json['tripId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
   @override
@@ -563,19 +721,31 @@ class CountryDTO extends DataClass implements Insertable<CountryDTO> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'tripId': serializer.toJson<String>(tripId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
 
-  CountryDTO copyWith({String? id, String? name, String? tripId}) => CountryDTO(
+  CountryDTO copyWith({
+    String? id,
+    String? name,
+    String? tripId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => CountryDTO(
     id: id ?? this.id,
     name: name ?? this.name,
     tripId: tripId ?? this.tripId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
   );
   CountryDTO copyWithCompanion(CountriesCompanion data) {
     return CountryDTO(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       tripId: data.tripId.present ? data.tripId.value : this.tripId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
 
@@ -584,37 +754,47 @@ class CountryDTO extends DataClass implements Insertable<CountryDTO> {
     return (StringBuffer('CountryDTO(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('tripId: $tripId')
+          ..write('tripId: $tripId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, tripId);
+  int get hashCode => Object.hash(id, name, tripId, createdAt, updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CountryDTO &&
           other.id == this.id &&
           other.name == this.name &&
-          other.tripId == this.tripId);
+          other.tripId == this.tripId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
 }
 
 class CountriesCompanion extends UpdateCompanion<CountryDTO> {
   final Value<String> id;
   final Value<String> name;
   final Value<String> tripId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const CountriesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.tripId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CountriesCompanion.insert({
     required String id,
     required String name,
     required String tripId,
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -623,12 +803,16 @@ class CountriesCompanion extends UpdateCompanion<CountryDTO> {
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? tripId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (tripId != null) 'trip_id': tripId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -637,12 +821,16 @@ class CountriesCompanion extends UpdateCompanion<CountryDTO> {
     Value<String>? id,
     Value<String>? name,
     Value<String>? tripId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
     return CountriesCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
       tripId: tripId ?? this.tripId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -659,6 +847,12 @@ class CountriesCompanion extends UpdateCompanion<CountryDTO> {
     if (tripId.present) {
       map['trip_id'] = Variable<String>(tripId.value);
     }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -671,6 +865,8 @@ class CountriesCompanion extends UpdateCompanion<CountryDTO> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('tripId: $tripId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -714,8 +910,38 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityDTO> {
       'REFERENCES countries (id) ON DELETE CASCADE',
     ),
   );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
   @override
-  List<GeneratedColumn> get $columns => [id, name, countryId];
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    countryId,
+    createdAt,
+    updatedAt,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -749,6 +975,18 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityDTO> {
     } else if (isInserting) {
       context.missing(_countryIdMeta);
     }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -770,6 +1008,14 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityDTO> {
         DriftSqlType.string,
         data['${effectivePrefix}country_id'],
       )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
     );
   }
 
@@ -783,10 +1029,14 @@ class CityDTO extends DataClass implements Insertable<CityDTO> {
   final String id;
   final String name;
   final String countryId;
+  final DateTime createdAt;
+  final DateTime updatedAt;
   const CityDTO({
     required this.id,
     required this.name,
     required this.countryId,
+    required this.createdAt,
+    required this.updatedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -794,6 +1044,8 @@ class CityDTO extends DataClass implements Insertable<CityDTO> {
     map['id'] = Variable<String>(id);
     map['name'] = Variable<String>(name);
     map['country_id'] = Variable<String>(countryId);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
 
@@ -802,6 +1054,8 @@ class CityDTO extends DataClass implements Insertable<CityDTO> {
       id: Value(id),
       name: Value(name),
       countryId: Value(countryId),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
     );
   }
 
@@ -814,6 +1068,8 @@ class CityDTO extends DataClass implements Insertable<CityDTO> {
       id: serializer.fromJson<String>(json['id']),
       name: serializer.fromJson<String>(json['name']),
       countryId: serializer.fromJson<String>(json['countryId']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
   @override
@@ -823,19 +1079,31 @@ class CityDTO extends DataClass implements Insertable<CityDTO> {
       'id': serializer.toJson<String>(id),
       'name': serializer.toJson<String>(name),
       'countryId': serializer.toJson<String>(countryId),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
 
-  CityDTO copyWith({String? id, String? name, String? countryId}) => CityDTO(
+  CityDTO copyWith({
+    String? id,
+    String? name,
+    String? countryId,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => CityDTO(
     id: id ?? this.id,
     name: name ?? this.name,
     countryId: countryId ?? this.countryId,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
   );
   CityDTO copyWithCompanion(CitiesCompanion data) {
     return CityDTO(
       id: data.id.present ? data.id.value : this.id,
       name: data.name.present ? data.name.value : this.name,
       countryId: data.countryId.present ? data.countryId.value : this.countryId,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
 
@@ -844,37 +1112,47 @@ class CityDTO extends DataClass implements Insertable<CityDTO> {
     return (StringBuffer('CityDTO(')
           ..write('id: $id, ')
           ..write('name: $name, ')
-          ..write('countryId: $countryId')
+          ..write('countryId: $countryId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, name, countryId);
+  int get hashCode => Object.hash(id, name, countryId, createdAt, updatedAt);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is CityDTO &&
           other.id == this.id &&
           other.name == this.name &&
-          other.countryId == this.countryId);
+          other.countryId == this.countryId &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
 }
 
 class CitiesCompanion extends UpdateCompanion<CityDTO> {
   final Value<String> id;
   final Value<String> name;
   final Value<String> countryId;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const CitiesCompanion({
     this.id = const Value.absent(),
     this.name = const Value.absent(),
     this.countryId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   CitiesCompanion.insert({
     required String id,
     required String name,
     required String countryId,
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -883,12 +1161,16 @@ class CitiesCompanion extends UpdateCompanion<CityDTO> {
     Expression<String>? id,
     Expression<String>? name,
     Expression<String>? countryId,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (name != null) 'name': name,
       if (countryId != null) 'country_id': countryId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -897,12 +1179,16 @@ class CitiesCompanion extends UpdateCompanion<CityDTO> {
     Value<String>? id,
     Value<String>? name,
     Value<String>? countryId,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
     return CitiesCompanion(
       id: id ?? this.id,
       name: name ?? this.name,
       countryId: countryId ?? this.countryId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -919,6 +1205,12 @@ class CitiesCompanion extends UpdateCompanion<CityDTO> {
     if (countryId.present) {
       map['country_id'] = Variable<String>(countryId.value);
     }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -931,6 +1223,8 @@ class CitiesCompanion extends UpdateCompanion<CityDTO> {
           ..write('id: $id, ')
           ..write('name: $name, ')
           ..write('countryId: $countryId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1012,6 +1306,30 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceDTO> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -1021,6 +1339,8 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceDTO> {
     visitedDate,
     rating,
     photoPath,
+    createdAt,
+    updatedAt,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -1082,6 +1402,18 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceDTO> {
         photoPath.isAcceptableOrUnknown(data['photo_path']!, _photoPathMeta),
       );
     }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
     return context;
   }
 
@@ -1119,6 +1451,14 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceDTO> {
         DriftSqlType.string,
         data['${effectivePrefix}photo_path'],
       ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
     );
   }
 
@@ -1136,6 +1476,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
   final DateTime? visitedDate;
   final double? rating;
   final String? photoPath;
+  final DateTime createdAt;
+  final DateTime updatedAt;
   const PlaceDTO({
     required this.id,
     required this.name,
@@ -1144,6 +1486,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
     this.visitedDate,
     this.rating,
     this.photoPath,
+    required this.createdAt,
+    required this.updatedAt,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1163,6 +1507,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
     if (!nullToAbsent || photoPath != null) {
       map['photo_path'] = Variable<String>(photoPath);
     }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
 
@@ -1183,6 +1529,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
       photoPath: photoPath == null && nullToAbsent
           ? const Value.absent()
           : Value(photoPath),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
     );
   }
 
@@ -1199,6 +1547,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
       visitedDate: serializer.fromJson<DateTime?>(json['visitedDate']),
       rating: serializer.fromJson<double?>(json['rating']),
       photoPath: serializer.fromJson<String?>(json['photoPath']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
   @override
@@ -1212,6 +1562,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
       'visitedDate': serializer.toJson<DateTime?>(visitedDate),
       'rating': serializer.toJson<double?>(rating),
       'photoPath': serializer.toJson<String?>(photoPath),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
 
@@ -1223,6 +1575,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
     Value<DateTime?> visitedDate = const Value.absent(),
     Value<double?> rating = const Value.absent(),
     Value<String?> photoPath = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
   }) => PlaceDTO(
     id: id ?? this.id,
     name: name ?? this.name,
@@ -1231,6 +1585,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
     visitedDate: visitedDate.present ? visitedDate.value : this.visitedDate,
     rating: rating.present ? rating.value : this.rating,
     photoPath: photoPath.present ? photoPath.value : this.photoPath,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
   );
   PlaceDTO copyWithCompanion(PlacesCompanion data) {
     return PlaceDTO(
@@ -1243,6 +1599,8 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
           : this.visitedDate,
       rating: data.rating.present ? data.rating.value : this.rating,
       photoPath: data.photoPath.present ? data.photoPath.value : this.photoPath,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
 
@@ -1255,14 +1613,25 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
           ..write('notes: $notes, ')
           ..write('visitedDate: $visitedDate, ')
           ..write('rating: $rating, ')
-          ..write('photoPath: $photoPath')
+          ..write('photoPath: $photoPath, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, name, cityId, notes, visitedDate, rating, photoPath);
+  int get hashCode => Object.hash(
+    id,
+    name,
+    cityId,
+    notes,
+    visitedDate,
+    rating,
+    photoPath,
+    createdAt,
+    updatedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1273,7 +1642,9 @@ class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
           other.notes == this.notes &&
           other.visitedDate == this.visitedDate &&
           other.rating == this.rating &&
-          other.photoPath == this.photoPath);
+          other.photoPath == this.photoPath &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
 }
 
 class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
@@ -1284,6 +1655,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
   final Value<DateTime?> visitedDate;
   final Value<double?> rating;
   final Value<String?> photoPath;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const PlacesCompanion({
     this.id = const Value.absent(),
@@ -1293,6 +1666,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
     this.visitedDate = const Value.absent(),
     this.rating = const Value.absent(),
     this.photoPath = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   PlacesCompanion.insert({
@@ -1303,6 +1678,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
     this.visitedDate = const Value.absent(),
     this.rating = const Value.absent(),
     this.photoPath = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        name = Value(name),
@@ -1315,6 +1692,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
     Expression<DateTime>? visitedDate,
     Expression<double>? rating,
     Expression<String>? photoPath,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1325,6 +1704,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
       if (visitedDate != null) 'visited_date': visitedDate,
       if (rating != null) 'rating': rating,
       if (photoPath != null) 'photo_path': photoPath,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1337,6 +1718,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
     Value<DateTime?>? visitedDate,
     Value<double?>? rating,
     Value<String?>? photoPath,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
     return PlacesCompanion(
@@ -1347,6 +1730,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
       visitedDate: visitedDate ?? this.visitedDate,
       rating: rating ?? this.rating,
       photoPath: photoPath ?? this.photoPath,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1375,6 +1760,12 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
     if (photoPath.present) {
       map['photo_path'] = Variable<String>(photoPath.value);
     }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1391,6 +1782,8 @@ class PlacesCompanion extends UpdateCompanion<PlaceDTO> {
           ..write('visitedDate: $visitedDate, ')
           ..write('rating: $rating, ')
           ..write('photoPath: $photoPath, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1449,6 +1842,8 @@ typedef $$TripsTableCreateCompanionBuilder =
       Value<DateTime?> endDate,
       Value<String?> notes,
       Value<String?> coverImagePath,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 typedef $$TripsTableUpdateCompanionBuilder =
@@ -1459,6 +1854,8 @@ typedef $$TripsTableUpdateCompanionBuilder =
       Value<DateTime?> endDate,
       Value<String?> notes,
       Value<String?> coverImagePath,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 
@@ -1469,7 +1866,7 @@ final class $$TripsTableReferences
   static MultiTypedResultKey<$CountriesTable, List<CountryDTO>>
   _countriesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
     db.countries,
-    aliasName: $_aliasNameGenerator(db.trips.id, db.countries.tripId),
+    aliasName: 'trips__id__countries__trip_id',
   );
 
   $$CountriesTableProcessedTableManager get countriesRefs {
@@ -1520,6 +1917,16 @@ class $$TripsTableFilterComposer extends Composer<_$AppDatabase, $TripsTable> {
 
   ColumnFilters<String> get coverImagePath => $composableBuilder(
     column: $table.coverImagePath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1587,6 +1994,16 @@ class $$TripsTableOrderingComposer
     column: $table.coverImagePath,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TripsTableAnnotationComposer
@@ -1617,6 +2034,12 @@ class $$TripsTableAnnotationComposer
     column: $table.coverImagePath,
     builder: (column) => column,
   );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   Expression<T> countriesRefs<T extends Object>(
     Expression<T> Function($$CountriesTableAnnotationComposer a) f,
@@ -1678,6 +2101,8 @@ class $$TripsTableTableManager
                 Value<DateTime?> endDate = const Value.absent(),
                 Value<String?> notes = const Value.absent(),
                 Value<String?> coverImagePath = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TripsCompanion(
                 id: id,
@@ -1686,6 +2111,8 @@ class $$TripsTableTableManager
                 endDate: endDate,
                 notes: notes,
                 coverImagePath: coverImagePath,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -1696,6 +2123,8 @@ class $$TripsTableTableManager
                 Value<DateTime?> endDate = const Value.absent(),
                 Value<String?> notes = const Value.absent(),
                 Value<String?> coverImagePath = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TripsCompanion.insert(
                 id: id,
@@ -1704,6 +2133,8 @@ class $$TripsTableTableManager
                 endDate: endDate,
                 notes: notes,
                 coverImagePath: coverImagePath,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -1757,6 +2188,8 @@ typedef $$CountriesTableCreateCompanionBuilder =
       required String id,
       required String name,
       required String tripId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 typedef $$CountriesTableUpdateCompanionBuilder =
@@ -1764,6 +2197,8 @@ typedef $$CountriesTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> name,
       Value<String> tripId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 
@@ -1771,9 +2206,8 @@ final class $$CountriesTableReferences
     extends BaseReferences<_$AppDatabase, $CountriesTable, CountryDTO> {
   $$CountriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $TripsTable _tripIdTable(_$AppDatabase db) => db.trips.createAlias(
-    $_aliasNameGenerator(db.countries.tripId, db.trips.id),
-  );
+  static $TripsTable _tripIdTable(_$AppDatabase db) =>
+      db.trips.createAlias('countries__trip_id__trips__id');
 
   $$TripsTableProcessedTableManager get tripId {
     final $_column = $_itemColumn<String>('trip_id')!;
@@ -1793,7 +2227,7 @@ final class $$CountriesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.cities,
-    aliasName: $_aliasNameGenerator(db.countries.id, db.cities.countryId),
+    aliasName: 'countries__id__cities__country_id',
   );
 
   $$CitiesTableProcessedTableManager get citiesRefs {
@@ -1825,6 +2259,16 @@ class $$CountriesTableFilterComposer
 
   ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1896,6 +2340,16 @@ class $$CountriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$TripsTableOrderingComposer get tripId {
     final $$TripsTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -1934,6 +2388,12 @@ class $$CountriesTableAnnotationComposer
 
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   $$TripsTableAnnotationComposer get tripId {
     final $$TripsTableAnnotationComposer composer = $composerBuilder(
@@ -2015,11 +2475,15 @@ class $$CountriesTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> tripId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CountriesCompanion(
                 id: id,
                 name: name,
                 tripId: tripId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2027,11 +2491,15 @@ class $$CountriesTableTableManager
                 required String id,
                 required String name,
                 required String tripId,
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CountriesCompanion.insert(
                 id: id,
                 name: name,
                 tripId: tripId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -2122,6 +2590,8 @@ typedef $$CitiesTableCreateCompanionBuilder =
       required String id,
       required String name,
       required String countryId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 typedef $$CitiesTableUpdateCompanionBuilder =
@@ -2129,6 +2599,8 @@ typedef $$CitiesTableUpdateCompanionBuilder =
       Value<String> id,
       Value<String> name,
       Value<String> countryId,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 
@@ -2136,8 +2608,8 @@ final class $$CitiesTableReferences
     extends BaseReferences<_$AppDatabase, $CitiesTable, CityDTO> {
   $$CitiesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $CountriesTable _countryIdTable(_$AppDatabase db) => db.countries
-      .createAlias($_aliasNameGenerator(db.cities.countryId, db.countries.id));
+  static $CountriesTable _countryIdTable(_$AppDatabase db) =>
+      db.countries.createAlias('cities__country_id__countries__id');
 
   $$CountriesTableProcessedTableManager get countryId {
     final $_column = $_itemColumn<String>('country_id')!;
@@ -2157,7 +2629,7 @@ final class $$CitiesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.places,
-    aliasName: $_aliasNameGenerator(db.cities.id, db.places.cityId),
+    aliasName: 'cities__id__places__city_id',
   );
 
   $$PlacesTableProcessedTableManager get placesRefs {
@@ -2189,6 +2661,16 @@ class $$CitiesTableFilterComposer
 
   ColumnFilters<String> get name => $composableBuilder(
     column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2260,6 +2742,16 @@ class $$CitiesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CountriesTableOrderingComposer get countryId {
     final $$CountriesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -2298,6 +2790,12 @@ class $$CitiesTableAnnotationComposer
 
   GeneratedColumn<String> get name =>
       $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   $$CountriesTableAnnotationComposer get countryId {
     final $$CountriesTableAnnotationComposer composer = $composerBuilder(
@@ -2379,11 +2877,15 @@ class $$CitiesTableTableManager
                 Value<String> id = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String> countryId = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CitiesCompanion(
                 id: id,
                 name: name,
                 countryId: countryId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2391,11 +2893,15 @@ class $$CitiesTableTableManager
                 required String id,
                 required String name,
                 required String countryId,
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => CitiesCompanion.insert(
                 id: id,
                 name: name,
                 countryId: countryId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -2485,6 +2991,8 @@ typedef $$PlacesTableCreateCompanionBuilder =
       Value<DateTime?> visitedDate,
       Value<double?> rating,
       Value<String?> photoPath,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 typedef $$PlacesTableUpdateCompanionBuilder =
@@ -2496,6 +3004,8 @@ typedef $$PlacesTableUpdateCompanionBuilder =
       Value<DateTime?> visitedDate,
       Value<double?> rating,
       Value<String?> photoPath,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
       Value<int> rowid,
     });
 
@@ -2503,9 +3013,8 @@ final class $$PlacesTableReferences
     extends BaseReferences<_$AppDatabase, $PlacesTable, PlaceDTO> {
   $$PlacesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $CitiesTable _cityIdTable(_$AppDatabase db) => db.cities.createAlias(
-    $_aliasNameGenerator(db.places.cityId, db.cities.id),
-  );
+  static $CitiesTable _cityIdTable(_$AppDatabase db) =>
+      db.cities.createAlias('places__city_id__cities__id');
 
   $$CitiesTableProcessedTableManager get cityId {
     final $_column = $_itemColumn<String>('city_id')!;
@@ -2558,6 +3067,16 @@ class $$PlacesTableFilterComposer
 
   ColumnFilters<String> get photoPath => $composableBuilder(
     column: $table.photoPath,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2624,6 +3143,16 @@ class $$PlacesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   $$CitiesTableOrderingComposer get cityId {
     final $$CitiesTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -2676,6 +3205,12 @@ class $$PlacesTableAnnotationComposer
 
   GeneratedColumn<String> get photoPath =>
       $composableBuilder(column: $table.photoPath, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
 
   $$CitiesTableAnnotationComposer get cityId {
     final $$CitiesTableAnnotationComposer composer = $composerBuilder(
@@ -2736,6 +3271,8 @@ class $$PlacesTableTableManager
                 Value<DateTime?> visitedDate = const Value.absent(),
                 Value<double?> rating = const Value.absent(),
                 Value<String?> photoPath = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlacesCompanion(
                 id: id,
@@ -2745,6 +3282,8 @@ class $$PlacesTableTableManager
                 visitedDate: visitedDate,
                 rating: rating,
                 photoPath: photoPath,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -2756,6 +3295,8 @@ class $$PlacesTableTableManager
                 Value<DateTime?> visitedDate = const Value.absent(),
                 Value<double?> rating = const Value.absent(),
                 Value<String?> photoPath = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => PlacesCompanion.insert(
                 id: id,
@@ -2765,6 +3306,8 @@ class $$PlacesTableTableManager
                 visitedDate: visitedDate,
                 rating: rating,
                 photoPath: photoPath,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
