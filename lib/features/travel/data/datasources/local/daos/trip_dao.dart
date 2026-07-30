@@ -1,40 +1,44 @@
 import 'package:drift/drift.dart';
-import '../database.dart';
-import '../tables.dart';
+import 'package:wanderlog/core/database/app_database.dart';
+import 'package:wanderlog/core/database/tables.dart';
 
 part 'trip_dao.g.dart';
 
 @DriftAccessor(tables: [Trips])
 class TripDao extends DatabaseAccessor<AppDatabase> with _$TripDaoMixin {
-  TripDao(super.db);
+  TripDao(AppDatabase db) : super(db);
 
-  // Future
-  Future<List<TripDTO>> getAllTripsSorted() {
+  /// Obtiene un Stream con todos los viajes ordenados por fecha de inicio (más recientes primero).
+  Stream<List<TripDTO>> watchAllTrips() {
     return (select(trips)
-          ..orderBy([(t) => OrderingTerm.desc(t.startDate)]))
-        .get();
-  }
-
-  Future<TripDTO?> getTripById(String id) {
-    return (select(trips)..where((t) => t.id.equals(id))).getSingleOrNull();
-  }
-
-  // Streams (recomendado con Riverpod)
-  Stream<List<TripDTO>> watchAllTripsSorted() {
-    return (select(trips)
-          ..orderBy([(t) => OrderingTerm.desc(t.startDate)]))
+          ..orderBy([
+            (t) => OrderingTerm(expression: t.startDate, mode: OrderingMode.desc),
+          ]))
         .watch();
   }
 
+  /// Observa un viaje específico por su ID.
   Stream<TripDTO?> watchTripById(String id) {
     return (select(trips)..where((t) => t.id.equals(id))).watchSingleOrNull();
   }
 
-  // Insert / Update / Delete
-  Future<int> insertTrip(TripsCompanion trip) => into(trips).insert(trip);
+  /// Lectura puntual de un viaje por su ID.
+  Future<TripDTO?> getTripById(String id) {
+    return (select(trips)..where((t) => t.id.equals(id))).getSingleOrNull();
+  }
 
-  Future<bool> updateTrip(TripsCompanion trip) => update(trips).replace(trip);
+  /// Inserta un nuevo viaje.
+  Future<int> insertTrip(TripsCompanion trip) {
+    return into(trips).insert(trip);
+  }
 
-  Future<int> deleteTrip(String id) =>
-      (delete(trips)..where((t) => t.id.equals(id))).go();
+  /// Actualiza un viaje existente.
+  Future<bool> updateTrip(TripsCompanion trip) {
+    return update(trips).replace(trip);
+  }
+
+  /// Elimina un viaje por su ID (borrado en cascada en SQLite).
+  Future<int> deleteTrip(String id) {
+    return (delete(trips)..where((t) => t.id.equals(id))).go();
+  }
 }

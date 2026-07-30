@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'database.dart';
+part of 'app_database.dart';
 
 // ignore_for_file: type=lint
 class $TripsTable extends Trips with TableInfo<$TripsTable, TripDTO> {
@@ -220,13 +220,28 @@ class $TripsTable extends Trips with TableInfo<$TripsTable, TripDTO> {
 }
 
 class TripDTO extends DataClass implements Insertable<TripDTO> {
+  /// Identificador único del viaje (UUID).
   final String id;
+
+  /// Nombre del viaje.
   final String name;
+
+  /// Fecha de inicio del viaje.
   final DateTime startDate;
+
+  /// Fecha de fin del viaje (opcional).
   final DateTime? endDate;
+
+  /// Notas o descripción general del viaje.
   final String? notes;
+
+  /// Ruta de la imagen de portada guardada localmente.
   final String? coverImagePath;
+
+  /// Fecha y hora de creación del registro.
   final DateTime createdAt;
+
+  /// Fecha y hora de la última actualización del registro.
   final DateTime updatedAt;
   const TripDTO({
     required this.id,
@@ -668,10 +683,19 @@ class $CountriesTable extends Countries
 }
 
 class CountryDTO extends DataClass implements Insertable<CountryDTO> {
+  /// Identificador único del país (UUID).
   final String id;
+
+  /// Nombre del país.
   final String name;
+
+  /// Identificador del viaje asociado.
   final String tripId;
+
+  /// Fecha y hora de creación del registro.
   final DateTime createdAt;
+
+  /// Fecha y hora de la última actualización del registro.
   final DateTime updatedAt;
   const CountryDTO({
     required this.id,
@@ -1026,10 +1050,19 @@ class $CitiesTable extends Cities with TableInfo<$CitiesTable, CityDTO> {
 }
 
 class CityDTO extends DataClass implements Insertable<CityDTO> {
+  /// Identificador único de la ciudad (UUID).
   final String id;
+
+  /// Nombre de la ciudad.
   final String name;
+
+  /// Identificador del país asociado.
   final String countryId;
+
+  /// Fecha y hora de creación del registro.
   final DateTime createdAt;
+
+  /// Fecha y hora de la última actualización del registro.
   final DateTime updatedAt;
   const CityDTO({
     required this.id,
@@ -1469,14 +1502,31 @@ class $PlacesTable extends Places with TableInfo<$PlacesTable, PlaceDTO> {
 }
 
 class PlaceDTO extends DataClass implements Insertable<PlaceDTO> {
+  /// Identificador único del lugar (UUID).
   final String id;
+
+  /// Nombre del lugar o punto de interés.
   final String name;
+
+  /// Identificador de la ciudad asociada.
   final String cityId;
+
+  /// Notas o reseña sobre la visita a este lugar.
   final String? notes;
+
+  /// Fecha en la que se visitó el lugar.
   final DateTime? visitedDate;
+
+  /// Valoración personal del lugar (ej. 1.0 a 5.0).
   final double? rating;
+
+  /// Ruta de la foto del lugar guardada en almacenamiento local.
   final String? photoPath;
+
+  /// Fecha y hora de creación del registro.
   final DateTime createdAt;
+
+  /// Fecha y hora de la última actualización del registro.
   final DateTime updatedAt;
   const PlaceDTO({
     required this.id,
