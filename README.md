@@ -36,8 +36,8 @@ Exámenes prácticos de Java **resueltos y ejecutables**, con un menú interacti
 Necesitas un **JDK 17 o superior**.
 
 ```bash
-git clone https://github.com/sergiosabater/wanderlog.git
-cd wanderlog
+git clone https://github.com/sergiosabater/java-files-exceptions-jdbc.git
+cd java-files-exceptions-jdbc
 ```
 
 ### 💻 En VS Code
